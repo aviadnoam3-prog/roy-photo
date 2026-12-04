@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>רועי לוי - צילום אירועים ומגנטים</title>
+  <meta name="description" content="רועי לוי – צילום אירועים ומגנטים במרכז. מגנטים בהדפסה תרמית ללא הגבלה, צילום בריתות ובר/בת מצווה, צילומי תדמית ובוק וגלריה דיגיטלית מיד בסוף האירוע." />
+  <meta name="theme-color" content="#0F172A" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;700;800;900&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Heebo', 'system-ui', 'sans-serif'] },
+          colors: {
+            ink: '#0F172A',
+            sky: { DEFAULT: '#38BDF8', deep: '#0EA5E9' },
+            gold: '#F5C451',
+            mist: '#CBD5E1',
+          },
+        },
+      },
+    };
+  </script>
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+  <style>
+    html { scroll-behavior: smooth; }
+    body { background: #0F172A; }
+    .glass {
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.09);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+    }
+    .bg-grain {
+      background:
+        radial-gradient(60rem 40rem at 85% -10%, rgba(56,189,248,0.16), transparent 60%),
+        radial-gradient(40rem 30rem at 0% 30%, rgba(245,196,81,0.08), transparent 60%),
+        #0F172A;
+    }
+    .glow-wa { box-shadow: 0 0 0 0 rgba(56,189,248,0.55); animation: pulse 2.4s infinite; }
+    @keyframes pulse {
+      0% { box-shadow: 0 0 0 0 rgba(56,189,248,0.5); }
+      70% { box-shadow: 0 0 0 14px rgba(56,189,248,0); }
+      100% { box-shadow: 0 0 0 0 rgba(56,189,248,0); }
+    }
+
+    /* Signature element: CSS camera lens */
+    .lens {
+      position: relative; aspect-ratio: 1; border-radius: 9999px;
+      background:
+        radial-gradient(circle at 50% 50%, #020617 0 18%, transparent 18.5%),
+        radial-gradient(circle at 42% 40%, rgba(255,255,255,0.35) 0 3%, transparent 3.5%),
+        radial-gradient(circle at 50% 50%, #0b2540 0 26%, #082f49 30%, #0c4a6e 36%, #020617 38%),
+        conic-gradient(from 0deg, #1e293b, #334155, #1e293b, #475569, #1e293b);
+      box-shadow:
+        inset 0 0 0 10px #111827,
+        inset 0 0 0 12px rgba(245,196,81,0.7),
+        inset 0 0 0 26px #0f172a,
+        inset 0 0 0 27px rgba(255,255,255,0.08),
+        0 40px 80px -20px rgba(56,189,248,0.35);
+    }
+    .lens::before {
+      content: ""; position: absolute; inset: 22%; border-radius: 9999px;
+      background: conic-gradient(from 210deg, transparent 0 70%, rgba(56,189,248,0.55) 78%, rgba(245,196,81,0.5) 84%, transparent 92%);
+      mix-blend-mode: screen; filter: blur(2px);
+      animation: spin 14s linear infinite;
+    }
+    .lens::after {
+      content: ""; position: absolute; inset: -6%; border-radius: 9999px;
+      border: 1px dashed rgba(203,213,225,0.18);
+      animation: spin 60s linear infinite reverse;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    .magnet {
+      border-radius: 14px; padding: 8px 8px 22px;
+      background: #F8FAFC;
+      box-shadow: 0 20px 40px -12px rgba(0,0,0,0.6);
+    }
+    .magnet .shot { border-radius: 8px; aspect-ratio: 1; }
+
+    .reveal { opacity: 0; transform: translateY(18px); transition: opacity .7s ease, transform .7s ease; }
+    .reveal.in { opacity: 1; transform: none; }
+
+    .faq-body { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .35s ease; }
+    .faq-item[data-open="true"] .faq-body { grid-template-rows: 1fr; }
+    .faq-item[data-open="true"] .faq-chevron { transform: rotate(180deg); }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; transition: none !important; }
+      .reveal { opacity: 1; transform: none; }
+    }
+  </style>
+</head>
+<body class="font-sans text-slate-100 antialiased bg-grain min-h-screen">
+
+  <!-- Navbar -->
+  <header class="sticky top-0 z-50 glass border-x-0 border-t-0">
+    <nav class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3" aria-label="ניווט ראשי">
+      <a href="#top" class="flex items-center gap-2.5 shrink-0">
+        <span class="w-9 h-9 rounded-xl bg-sky/15 border border-sky/30 flex items-center justify-center text-sky">
+          <i data-lucide="camera" class="w-5 h-5"></i>
+        </span>
+        <span class="leading-tight">
+          <span class="block font-extrabold text-base">רועי לוי</span>
+          <span class="block text-[11px] text-mist/70 font-medium">צילום אירועים ומגנטים</span>
+        </span>
+      </a>
+      <span class="hidden md:inline-flex items-center gap-2 text-xs font-medium text-gold border border-gold/30 bg-gold/10 rounded-full px-3 py-1.5">
+        <span class="w-1.5 h-1.5 rounded-full bg-gold animate-pulse"></span>
+        זמינות לאירועים בכל המרכז
+      </span>
+      <a href="https://wa.me/972500000000" target="_blank" rel="noopener noreferrer"
+         class="glow-wa inline-flex items-center gap-2 bg-sky text-ink font-bold text-sm rounded-full px-4 py-2 hover:bg-white transition-colors">
+        <i data-lucide="message-circle" class="w-4 h-4"></i>
+        <span>וואטסאפ</span>
+      </a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <!-- Hero -->
+    <section class="max-w-6xl mx-auto px-4 sm:px-6 pt-14 pb-20 md:pt-24 md:pb-28 grid md:grid-cols-2 gap-14 items-center">
+      <div class="reveal">
+        <span class="md:hidden inline-flex items-center gap-2 text-xs font-medium text-gold border border-gold/30 bg-gold/10 rounded-full px-3 py-1.5 mb-6">
+          <span class="w-1.5 h-1.5 rounded-full bg-gold animate-pulse"></span>
+          זמינות לאירועים בכל המרכז
+        </span>
+        <h1 class="text-4xl sm:text-5xl lg:text-6xl font-black leading-[1.1] text-balance">
+          לתפוס את הרגעים הכי יפים של האירוע
+          <span class="block mt-2 text-sky">— באיכות של מגזין</span>
+        </h1>
+        <p class="mt-6 text-lg text-mist/80 leading-relaxed max-w-xl text-pretty">
+          מגנטים בהדפסה תרמית שהאורחים לוקחים הביתה תוך דקות, צילום מלא של האירוע מהרגע הראשון ועד הריקוד האחרון,
+          וגלריה דיגיטלית שמחכה לכם בטלפון עוד לפני שהאולם מתרוקן.
+        </p>
+        <div class="mt-9 flex flex-wrap items-center gap-4">
+          <a href="https://wa.me/972500000000" target="_blank" rel="noopener noreferrer"
+             class="glow-wa inline-flex items-center gap-2.5 bg-sky text-ink font-extrabold text-base rounded-2xl px-6 py-4 hover:bg-white hover:-translate-y-0.5 transition">
+            <i data-lucide="calendar-check" class="w-5 h-5"></i>
+            בדיקת זמינות לתאריך שלכם
+          </a>
+          <a href="#packages" class="inline-flex items-center gap-2 text-mist hover:text-gold font-medium transition-colors">
+            לצפייה בחבילות
+            <i data-lucide="arrow-left" class="w-4 h-4"></i>
+          </a>
+        </div>
+      </div>
+
+      <!-- Lens + magnets composition -->
+      <div class="reveal relative mx-auto w-full max-w-md" aria-hidden="true">
+        <div class="lens w-full"></div>
+        <div class="magnet absolute -bottom-6 -right-2 sm:-right-6 w-32 sm:w-36 rotate-[-8deg] hover:rotate-0 transition-transform duration-500">
+          <div class="shot" style="background: linear-gradient(160deg,#fde68a 0%,#f59e0b 40%,#7c2d12 100%);"></div>
+          <div class="mt-2 h-1.5 w-14 mx-auto rounded bg-slate-300"></div>
+        </div>
+        <div class="magnet absolute -top-4 -left-2 sm:-left-6 w-28 sm:w-32 rotate-[7deg] hover:rotate-0 transition-transform duration-500">
+          <div class="shot" style="background: linear-gradient(200deg,#bae6fd 0%,#38bdf8 45%,#0c4a6e 100%);"></div>
+          <div class="mt-2 h-1.5 w-12 mx-auto rounded bg-slate-300"></div>
+        </div>
+        <div class="glass absolute top-1/2 -left-3 sm:-left-10 -translate-y-1/2 rounded-2xl px-4 py-3 flex items-center gap-3">
+          <span class="w-9 h-9 rounded-full bg-gold/15 text-gold flex items-center justify-center"><i data-lucide="printer" class="w-4 h-4"></i></span>
+          <span class="text-sm leading-tight"><span class="block font-bold">מגנט מודפס</span><span class="text-mist/70 text-xs">תוך פחות מדקה</span></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Packages -->
+    <section id="packages" class="max-w-6xl mx-auto px-4 sm:px-6 py-20">
+      <div class="reveal max-w-2xl">
+        <p class="text-gold font-bold text-sm">החבילות שלנו</p>
+        <h2 class="mt-2 text-3xl sm:text-4xl font-extrabold text-balance">כל מה שהאירוע שלכם צריך, במקום אחד</h2>
+      </div>
+      <div class="mt-12 grid gap-6 md:grid-cols-3">
+        <article class="reveal group glass rounded-3xl p-7 hover:-translate-y-1.5 hover:border-sky/40 transition duration-300 relative overflow-hidden">
+          <span class="absolute top-5 left-5 text-[11px] font-bold text-ink bg-gold rounded-full px-2.5 py-1">הכי מבוקש</span>
+          <span class="w-12 h-12 rounded-2xl bg-sky/15 text-sky flex items-center justify-center group-hover:scale-110 transition-transform">
+            <i data-lucide="magnet" class="w-6 h-6"></i>
+          </span>
+          <h3 class="mt-6 text-xl font-bold">חבילת מגנטים ללא הגבלה</h3>
+          <p class="mt-3 text-mist/75 leading-relaxed">צלם ועמדת הדפסה באירוע, כל אורח מקבל מגנט – כמה שרוצים, בלי לספור.</p>
+          <ul class="mt-6 flex flex-col gap-2.5 text-sm text-mist/90">
+            <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-sky"></i>הדפסה ללא הגבלת כמות</li>
+            <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-sky"></i>מסגרת מעוצבת בהתאמה אישית</li>
+            <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-sky"></i>כל התמונות בגלריה דיגיטלית</li>
+          </ul>
+        </article>
+
+        <article class="reveal group glass rounded-3xl p-7 hover:-translate-y-1.5 hover:border-sky/40 transition duration-300">
+          <span class="w-12 h-12 rounded-2xl bg-sky/15 text-sky flex items-center justify-center group-hover:scale-110 transition-transform">
+            <i data-lucide="party-popper" class="w-6 h-6"></i>
+          </span>
+          <h3 class="mt-6 text-xl font-bold">צילום אירועים קטנים</h3>
+          <p class="mt-3 text-mist/75 leading-relaxed">בריתות, בר ובת מצווה ואירועים משפחתיים – צילום רגיש ודיסקרטי שלא מפספס אף רגע.</p>
+          <ul class="mt-6 flex flex-col gap-2.5 text-sm text-mist/90">
+            <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-sky"></i>צילום סטילס מלא</li>
+            <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-sky"></i>עריכה מקצועית לכל התמונות</li>
+            <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-sky"></i>אפשרות לשילוב מגנטים</li>
+          </ul>
+        </article>
+
+        <article class="reveal group glass rounded-3xl p-7 hover:-translate-y-1.5 hover:border-sky/40 transition duration-300">
+          <span class="w-12 h-12 rounded-2xl bg-sky/15 text-sky flex items-center justify-center group-hover:scale-110 transition-transform">
+            <i data-lucide="aperture" class="w-6 h-6"></i>
+          </span>
+          <h3 class="mt-6 text-xl font-bold">צילומי תדמית ובוק</h3>
+          <p class="mt-3 text-mist/75 leading-relaxed">לעסקים, ללינקדאין או לבוק בת מצווה – תאורה מקצועית והכוונה שמוציאה את הצד הכי טוב שלכם.</p>
+          <ul class="mt-6 flex flex-col gap-2.5 text-sm text-mist/90">
+            <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-sky"></i>בסטודיו או בלוקיישן</li>
+            <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-sky"></i>ריטאץ׳ עדין וטבעי</li>
+            <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-sky"></i>קבצים ברזולוציה מלאה</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <!-- Why us strip -->
+    <section class="py-16 border-y border-white/5 bg-white/[0.02]">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 grid gap-10 sm:grid-cols-3">
+        <div class="reveal flex items-start gap-4">
+          <span class="shrink-0 w-12 h-12 rounded-full border border-gold/40 text-gold flex items-center justify-center"><i data-lucide="printer" class="w-5 h-5"></i></span>
+          <div><h3 class="font-bold text-lg">הדפסה תרמית שלא דוהה</h3><p class="mt-1 text-sm text-mist/70 leading-relaxed">צבעים חיים שנשארים על המקרר שנים.</p></div>
+        </div>
+        <div class="reveal flex items-start gap-4">
+          <span class="shrink-0 w-12 h-12 rounded-full border border-gold/40 text-gold flex items-center justify-center"><i data-lucide="camera" class="w-5 h-5"></i></span>
+          <div><h3 class="font-bold text-lg">ציוד צילום מתקדם</h3><p class="mt-1 text-sm text-mist/70 leading-relaxed">מצלמות ועדשות מקצועיות, גם בתאורת אולם חלשה.</p></div>
+        </div>
+        <div class="reveal flex items-start gap-4">
+          <span class="shrink-0 w-12 h-12 rounded-full border border-gold/40 text-gold flex items-center justify-center"><i data-lucide="images" class="w-5 h-5"></i></span>
+          <div><h3 class="font-bold text-lg">גלריה דיגיטלית מיד בסוף האירוע</h3><p class="mt-1 text-sm text-mist/70 leading-relaxed">קישור לגלריה נשלח אליכם עוד באותו ערב.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq" class="max-w-3xl mx-auto px-4 sm:px-6 py-20">
+      <div class="reveal text-center">
+        <p class="text-gold font-bold text-sm">שאלות נפוצות</p>
+        <h2 class="mt-2 text-3xl sm:text-4xl font-extrabold">לפני שסוגרים תאריך</h2>
+      </div>
+      <div class="mt-10 flex flex-col gap-4" id="faq-list">
+        <div class="faq-item reveal glass rounded-2xl" data-open="false">
+          <h3>
+            <button type="button" class="faq-trigger w-full flex items-center justify-between gap-4 text-right px-6 py-5 font-bold" aria-expanded="false" aria-controls="faq-1" id="faq-btn-1">
+              מה איכות המגנטים, והאם הם עמידים לאורך זמן?
+              <i data-lucide="chevron-down" class="faq-chevron w-5 h-5 shrink-0 text-sky transition-transform"></i>
+            </button>
+          </h3>
+          <div class="faq-body" id="faq-1" role="region" aria-labelledby="faq-btn-1">
+            <div class="overflow-hidden"><p class="px-6 pb-6 text-mist/80 leading-relaxed">המגנטים מודפסים במדפסת תרמית מקצועית (Dye-Sublimation) עם שכבת הגנה שקופה, כך שהם עמידים למים, לטביעות אצבע ולשמש – ולא דוהים גם אחרי שנים.</p></div>
+          </div>
+        </div>
+        <div class="faq-item reveal glass rounded-2xl" data-open="false">
+          <h3>
+            <button type="button" class="faq-trigger w-full flex items-center justify-between gap-4 text-right px-6 py-5 font-bold" aria-expanded="false" aria-controls="faq-2" id="faq-btn-2">
+              מה קורה אם יש תקלה בציוד באמצע האירוע?
+              <i data-lucide="chevron-down" class="faq-chevron w-5 h-5 shrink-0 text-sky transition-transform"></i>
+            </button>
+          </h3>
+          <div class="faq-body" id="faq-2" role="region" aria-labelledby="faq-btn-2">
+            <div class="overflow-hidden"><p class="px-6 pb-6 text-mist/80 leading-relaxed">לכל אירוע מגיעים עם מצלמת גיבוי, מדפסת נוספת וחומרים רזרביים. התמונות נשמרות במקביל על שני כרטיסי זיכרון, כך שאף רגע לא הולך לאיבוד.</p></div>
+          </div>
+        </div>
+        <div class="faq-item reveal glass rounded-2xl" data-open="false">
+          <h3>
+            <button type="button" class="faq-trigger w-full flex items-center justify-between gap-4 text-right px-6 py-5 font-bold" aria-expanded="false" aria-controls="faq-3" id="faq-btn-3">
+              תוך כמה זמן מקבלים את התמונות?
+              <i data-lucide="chevron-down" class="faq-chevron w-5 h-5 shrink-0 text-sky transition-transform"></i>
+            </button>
+          </h3>
+          <div class="faq-body" id="faq-3" role="region" aria-labelledby="faq-btn-3">
+            <div class="overflow-hidden"><p class="px-6 pb-6 text-mist/80 leading-relaxed">גלריית המגנטים נשלחת כבר בסוף האירוע. גלריית הצילום המלאה והערוכה מגיעה תוך 7–14 ימי עבודה, בהתאם לגודל האירוע.</p></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="border-t border-white/5">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-16">
+      <div class="reveal glass rounded-3xl p-8 sm:p-12 flex flex-col md:flex-row md:items-center md:justify-between gap-8">
+        <div>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-balance">התאריך שלכם עוד פנוי?</h2>
+          <p class="mt-2 text-mist/75">שלחו הודעה ונחזור אליכם עם זמינות והצעת מחיר.</p>
+        </div>
+        <a href="https://wa.me/972500000000" target="_blank" rel="noopener noreferrer"
+           class="glow-wa shrink-0 inline-flex items-center justify-center gap-2.5 bg-sky text-ink font-extrabold rounded-2xl px-6 py-4 hover:bg-white transition-colors">
+          <i data-lucide="message-circle" class="w-5 h-5"></i>
+          דברו איתנו בוואטסאפ
+        </a>
+      </div>
+
+      <div class="mt-12 flex flex-col md:flex-row md:items-center md:justify-between gap-6 text-sm">
+        <div class="flex items-center gap-2.5">
+          <span class="w-8 h-8 rounded-lg bg-sky/15 text-sky flex items-center justify-center"><i data-lucide="camera" class="w-4 h-4"></i></span>
+          <span class="font-bold">רועי לוי - צילום אירועים ומגנטים</span>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="flex items-center gap-1.5 text-mist/70"><i data-lucide="map-pin" class="w-4 h-4 text-gold"></i>אזורי שירות:</span>
+          <span class="rounded-full border border-white/10 px-3 py-1 text-mist/90">פתח תקווה</span>
+          <span class="rounded-full border border-white/10 px-3 py-1 text-mist/90">קריית אונו</span>
+          <span class="rounded-full border border-white/10 px-3 py-1 text-mist/90">גבעת שמואל</span>
+          <span class="rounded-full border border-white/10 px-3 py-1 text-mist/90">המרכז</span>
+        </div>
+      </div>
+      <p class="mt-10 text-xs text-mist/50">© <span id="year"></span> רועי לוי. כל הזכויות שמורות.</p>
+    </div>
+  </footer>
+
+  <script>
+    lucide.createIcons();
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    document.querySelectorAll('.faq-trigger').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const item = btn.closest('.faq-item');
+        const willOpen = item.dataset.open !== 'true';
+        document.querySelectorAll('.faq-item').forEach((other) => {
+          other.dataset.open = 'false';
+          other.querySelector('.faq-trigger').setAttribute('aria-expanded', 'false');
+        });
+        item.dataset.open = String(willOpen);
+        btn.setAttribute('aria-expanded', String(willOpen));
+      });
+    });
+
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((e) => {
+        if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+      });
+    }, { threshold: 0.12 });
+    document.querySelectorAll('.reveal').forEach((el, i) => {
+      el.style.transitionDelay = (i % 3) * 90 + 'ms';
+      io.observe(el);
+    });
+  </script>
+</body>
+</html>
